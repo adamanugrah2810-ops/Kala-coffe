@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak - Kopi Kita</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <style>
+      body {
+        font-family: "DM Mono", monospace;
+        background-color: #fefcf9;
+        color: #4e342e;
+      }
+
+      header {
+        background-color: #4e342e;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+      }
+
+      .nav-link {
+        color: #fff !important;
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background-color: #ffca28;
+        transition: 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .hero-kontak {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80")
+            center/cover no-repeat;
+        color: #fff;
+        padding: 4rem 1rem;
+        text-align: center;
+      }
+
+      .hero-kontak h1 {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      main {
+        padding: 2rem 1rem;
+      }
+
+      .form-control,
+      .form-control:focus {
+        border-radius: 0.5rem;
+        box-shadow: none;
+        border: 1px solid #d7ccc8;
+        font-size: 0.95rem;
+      }
+
+      .btn-custom {
+        background-color: #6d4c41;
+        color: white;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1.5rem;
+        font-size: 0.95rem;
+        width: 100%;
+      }
+
+      .btn-custom:hover {
+        background-color: #5d4037;
+      }
+
+      .contact-info {
+        background-color: #f5f5f5;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        margin-top: 2rem;
+      }
+
+      .contact-info i {
+        margin-right: 0.5rem;
+        color: #6d4c41;
+      }
+
+      footer {
+        background-color: #4e342e;
+        color: white;
+        text-align: center;
+        padding: 2rem 0 1rem;
+      }
+
+      .footer-icons a {
+        color: #fff;
+        margin: 0 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .footer-icons a:hover {
+        color: #ffca28;
+      }
+
+      @media (min-width: 768px) {
+        .btn-custom {
+          width: auto;
+        }
+
+        .hero-kontak h1 {
+          font-size: 2.5rem;
+        }
+
+        .contact-info {
+          margin-top: 0;
+        }
+      }
+
+      /* Navbar Custom */
+      .custom-navbar {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        transition: background-color 0.3s ease;
+      }
+
+      /* Hover underline animation */
+      .nav-underline {
+        position: relative;
+        padding-bottom: 4px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-underline::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background-color: #ffc107;
+        transition: width 0.3s ease;
+      }
+
+      .nav-underline:hover::after,
+      .nav-underline.active::after {
+        width: 100%;
+      }
+
+      /* Active nav color tweak */
+      .nav-underline.active {
+        color: #ffc107 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header>
+      <nav
+        class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar shadow-sm"
+      >
+        <div class="container">
+          <a class="navbar-brand fw-bold text-warning" href="index.html">
+            <i class="bi bi-cup-hot-fill me-2"></i>Kopi Kita
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navbarNav"
+          >
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link nav-underline" href="index.html">Beranda</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-underline" href="menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-underline" href="tentang.html"
+                  >Tentang</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-underline active" href="kontak.html"
+                  >Kontak</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section
+      class="hero-kontak text-white d-flex align-items-center"
+      style="
+        background: url('img/kopi-bg.jpg') center/cover no-repeat;
+        height: 50vh;
+        position: relative;
+      "
+    >
+      <div
+        class="overlay"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.6);
+        "
+      ></div>
+      <div class="container text-center position-relative">
+        <h1 class="fw-bold">Hubungi Kami</h1>
+        <p class="lead">Kami siap mendengar masukan dan pertanyaan dari Anda</p>
+      </div>
+    </section>
+
+    <!-- Konten Utama -->
+    <main class="container my-5">
+      <div class="row g-4">
+        <!-- Form -->
+        <div class="col-md-6">
+          <div class="card shadow-lg p-4 border-0 rounded-4">
+            <h4 class="fw-bold mb-3">Kirim Pesan</h4>
+            <form>
+              <div class="mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nama Anda"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email Anda"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <textarea
+                  class="form-control"
+                  rows="5"
+                  placeholder="Pesan Anda"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 rounded-3">
+                Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Info Kontak -->
+        <div class="col-md-6">
+          <div class="card shadow-lg p-4 border-0 rounded-4 h-100">
+            <h5 class="fw-bold mb-3">Informasi Kontak</h5>
+            <p>
+              <i class="bi bi-geo-alt-fill text-danger"></i> Jl. Kopi No. 88,
+              Jakarta
+            </p>
+            <p>
+              <i class="bi bi-envelope-fill text-primary"></i> info@kopikita.com
+            </p>
+            <p>
+              <i class="bi bi-telephone-fill text-success"></i> 0812-3456-7890
+            </p>
+            <hr />
+            <h6 class="fw-bold mt-3">Jam Operasional</h6>
+            <p><i class="bi bi-clock-fill"></i> Senin - Jumat: 08.00 - 21.00</p>
+            <p>
+              <i class="bi bi-clock-fill"></i> Sabtu - Minggu: 09.00 - 23.00
+            </p>
+            <hr />
+            <h6 class="fw-bold mt-3">Ikuti Kami</h6>
+            <div class="d-flex gap-3">
+              <a href="#"><i class="bi bi-facebook fs-4 text-primary"></i></a>
+              <a href="#"><i class="bi bi-instagram fs-4 text-danger"></i></a>
+              <a href="#"><i class="bi bi-twitter fs-4 text-info"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="mt-5">
+        <h4 class="fw-bold text-center mb-3">Lokasi Kami</h4>
+        <div class="ratio ratio-16x9 shadow rounded-4">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18..."
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-5">
+        <h4 class="fw-bold text-center mb-4">
+          Pertanyaan yang Sering Diajukan
+        </h4>
+        <div class="accordion shadow rounded-4" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq1">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapse1"
+              >
+                Apakah bisa memesan kopi secara online?
+              </button>
+            </h2>
+            <div
+              id="collapse1"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Ya, kami melayani pemesanan kopi secara online melalui website
+                dan aplikasi mitra.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq2">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapse2"
+              >
+                Apakah tersedia layanan catering untuk acara?
+              </button>
+            </h2>
+            <div
+              id="collapse2"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Kami menyediakan paket catering kopi dan snack untuk berbagai
+                acara, silakan hubungi kami untuk detail lebih lanjut.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      style="
+        background: #5d3a00;
+        padding: 40px 20px;
+        font-family: 'Poppins', sans-serif;
+        color: #f2f2f2;
+        border-top: 1px solid #ddd;
+        font-family: 'DM Mono', monospace;
+      "
+    >
+      <div
+        class="footer-container"
+        style="
+          max-width: 1200px;
+          margin: 0 auto;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 30px;
+        "
+      >
+        <!-- Left side: Illustration + location + nav -->
+        <div class="footer-left" style="flex: 1 1 280px; min-width: 280px">
+          <h4 style="font-weight: 700; font-size: 1.2rem; margin-bottom: 10px">
+            CEK LOKASI COFFEE HOUSE TERDEKAT
+          </h4>
+          <img
+            id="location-img"
+            src="assets/image/coffee-house-cipete.jpg"
+            alt="Ilustrasi Coffee House"
+            style="width: 100%; max-width: 250px; margin-bottom: 15px"
+          />
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-weight: 600;
+              margin-bottom: 10px;
+              font-size: 1rem;
+              user-select: none;
+            "
+          >
+            <span id="prev-location" style="cursor: pointer">← SEBELUMNYA</span>
+            <span id="next-location" style="cursor: pointer"
+              >SELANJUTNYA →</span
+            >
+          </div>
+          <div
+            id="location-name"
+            style="
+              border: 1px solid #3d2c00;
+              max-width: 280px;
+              padding: 8px 12px;
+              font-weight: 600;
+              letter-spacing: 0.05em;
+              margin-bottom: 5px;
+              text-align: center;
+            "
+          >
+            COFFEE HOUSE CIPETE
+          </div>
+          <div
+            style="
+              background: #3d2c00;
+              max-width: 280px;
+              padding: 6px 12px;
+              font-size: 0.85rem;
+              color: #fff;
+              cursor: pointer;
+              user-select: none;
+              text-align: center;
+            "
+          >
+            <a
+              id="directions-link"
+              href="#"
+              style="color: #fff; text-decoration: none; font-weight: 600"
+              target="_blank"
+              >Petunjuk arah</a
+            >
+            |
+            <a
+              id="nearest-coffee-link"
+              href="#"
+              style="color: #fff; text-decoration: none; font-weight: 600"
+              target="_blank"
+              >Coffee House terdekat</a
+            >
+          </div>
+        </div>
+
+        <!-- Middle: Menu Links -->
+        <div
+          class="footer-menu"
+          style="
+            flex: 2 1 450px;
+            min-width: 300px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+          "
+        >
+          <!-- MAKNA GROUP -->
+          <div>
+            <h5 style="font-weight: 700; margin-bottom: 15px">MAKNA GROUP</h5>
+            <ul
+              style="
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                font-weight: 500;
+                font-size: 0.9rem;
+                line-height: 1.8;
+              "
+            >
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Makna Angan</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Karya Andanu</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Toodz House</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Beragam Rasa Indonesia</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Futago</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Toho Cafe</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- INFO COFFEE HOUSE -->
+          <div>
+            <h5 style="font-weight: 700; margin-bottom: 15px">
+              INFO COFFEE HOUSE
+            </h5>
+            <ul
+              style="
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                font-weight: 500;
+                font-size: 0.9rem;
+                line-height: 1.8;
+              "
+            >
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Tentang</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Produk</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Lokasi Toko</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#surat-kabar"
+                  style="color: #ffffff; text-decoration: none"
+                  >Surat Kabar</a
+                >
+              </li>
+              <li>
+                <a href="#" style="color: #ffffff; text-decoration: none"
+                  >Galeri</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- SOCIAL MEDIA -->
+          <div>
+            <h5 style="font-weight: 700; margin-bottom: 15px">
+              JAGA IKATAN PERTEMANAN!
+            </h5>
+            <div style="display: flex; gap: 15px; font-size: 1.5rem">
+              <a href="#" aria-label="Instagram" style="color: #ffffff"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn" style="color: #ffffff"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" aria-label="YouTube" style="color: #ffffff"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" aria-label="TikTok" style="color: #ffffff"
+                ><i class="fab fa-tiktok"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right side: Contacts -->
+        <div
+          class="footer-right"
+          style="
+            flex: 1 1 250px;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          "
+        >
+          <div
+            style="
+              border: 1px solid #3d2c00;
+              padding: 12px;
+              text-align: center;
+              font-weight: 600;
+              cursor: pointer;
+              user-select: none;
+            "
+          >
+            <div>+62 811 8198 858</div>
+            <div
+              style="
+                background: #3d2c00;
+                color: #fff;
+                padding: 8px 12px;
+                margin-top: 8px;
+                font-weight: 700;
+              "
+            >
+              INFORMASI LAYANAN
+            </div>
+          </div>
+          <div
+            style="
+              border: 1px solid #3d2c00;
+              padding: 12px;
+              text-align: center;
+              font-weight: 600;
+              cursor: pointer;
+              user-select: none;
+            "
+          >
+            <div>+62 811 1808 858</div>
+            <div
+              style="
+                background: #3d2c00;
+                color: #fff;
+                padding: 8px 12px;
+                margin-top: 8px;
+                font-weight: 700;
+              "
+            >
+              EVENT & POJOK COFFEE HOUSE
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          font-size: 0.7rem;
+          color: #aaa;
+          text-align: center;
+          margin-top: 40px;
+        "
+      >
+        SYARAT DAN KETENTUAN &nbsp;&nbsp;|&nbsp;&nbsp; KEBIJAKAN PRIVASI
+        &nbsp;&nbsp;|&nbsp;&nbsp; ©2025 COFFEE HOUSE.
+      </div>
+    </footer>
+
+    <!-- FontAwesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      const locations = [
+        {
+          name: "COFFEE HOUSE CIPETE",
+          img: "assets/image/coffee-house-cipete.jpg",
+          directions: "https://goo.gl/maps/abc123cipete",
+          nearest: "https://goo.gl/maps/abc123cipete",
+        },
+        {
+          name: "COFFEE HOUSE SUDIRMAN",
+          img: "assets/image/coffee-house-sudirman.jpg",
+          directions: "https://goo.gl/maps/abc123sudirman",
+          nearest: "https://goo.gl/maps/abc123sudirman",
+        },
+        {
+          name: "COFFEE HOUSE TEBET",
+          img: "assets/image/coffee-house-tebet.jpg",
+          directions: "https://goo.gl/maps/abc123tebet",
+          nearest: "https://goo.gl/maps/abc123tebet",
+        },
+        {
+          name: "COFFEE HOUSE MENTENG",
+          img: "assets/image/coffee-house-menteng.jpg",
+          directions: "https://goo.gl/maps/abc123menteng",
+          nearest: "https://goo.gl/maps/abc123menteng",
+        },
+        {
+          name: "COFFEE HOUSE KUNINGAN",
+          img: "assets/image/coffee-house-kuningan.jpg",
+          directions: "https://goo.gl/maps/abc123kuningan",
+          nearest: "https://goo.gl/maps/abc123kuningan",
+        },
+        {
+          name: "COFFEE HOUSE PIK",
+          img: "assets/image/coffee-house-pik.jpg",
+          directions: "https://goo.gl/maps/abc123pik",
+          nearest: "https://goo.gl/maps/abc123pik",
+        },
+        {
+          name: "COFFEE HOUSE SOUTHCITY",
+          img: "assets/image/coffee-house-southcity.jpg",
+          directions: "https://goo.gl/maps/abc123pik",
+          nearest: "https://goo.gl/maps/abc123pik",
+        },
+        {
+          name: "COFFEE HOUSE BSD",
+          img: "assets/image/coffee-house-bsd.jpg",
+          directions: "https://goo.gl/maps/abc123bsd",
+          nearest: "https://goo.gl/maps/abc123bsd",
+        },
+        {
+          name: "COFFEE HOUSE KEMANG",
+          img: "assets/image/coffee-house-kemang.jpg",
+          directions: "https://goo.gl/maps/abc123kemang",
+          nearest: "https://goo.gl/maps/abc123kemang",
+        },
+        {
+          name: "COFFEE HOUSE CANGGU",
+          img: "assets/image/coffee-house-canggu.jpg",
+          directions: "https://goo.gl/maps/abc123canggu",
+          nearest: "https://goo.gl/maps/abc123canggu",
+        },
+        {
+          name: "COFFEE HOUSE BANDUNG",
+          img: "assets/image/coffee-house-bandung.jpg",
+          directions: "https://goo.gl/maps/abc123bandung",
+          nearest: "https://goo.gl/maps/abc123bandung",
+        },
+        {
+          name: "COFFEE HOUSE SEMARANG",
+          img: "assets/image/coffee-house-semarang.jpg",
+          directions: "https://goo.gl/maps/abc123semarang",
+          nearest: "https://goo.gl/maps/abc123semarang",
+        },
+        {
+          name: "COFFEE HOUSE MALIOBORO",
+          img: "assets/image/coffee-house-malioboro.jpg",
+          directions: "https://goo.gl/maps/abc123malioboro",
+          nearest: "https://goo.gl/maps/abc123malioboro",
+        },
+        {
+          name: "COFFEE HOUSE KALIURANG",
+          img: "assets/image/coffee-house-kaliurang.jpg",
+          directions: "https://goo.gl/maps/abc123kaliurang",
+          nearest: "https://goo.gl/maps/abc123kaliurang",
+        },
+        {
+          name: "COFFEE HOUSE JAKAL",
+          img: "assets/image/coffee-house-jakal.jpg",
+          directions: "https://goo.gl/maps/abc123jakal",
+          nearest: "https://goo.gl/maps/abc123jakal",
+        },
+        {
+          name: "COFFEE HOUSE SETURAN",
+          img: "assets/image/coffee-house-seturan.jpg",
+          directions: "https://goo.gl/maps/abc123seturan",
+          nearest: "https://goo.gl/maps/abc123seturan",
+        },
+        {
+          name: "COFFEE HOUSE PRAWIROTAMAN",
+          img: "assets/image/coffee-house-prawirotaman.jpg",
+          directions: "https://goo.gl/maps/abc123prawirotaman",
+          nearest: "https://goo.gl/maps/abc123prawirotaman",
+        },
+        {
+          name: "COFFEE HOUSE KOTA BARU",
+          img: "assets/image/coffee-house-kotabaru.jpg",
+          directions: "https://goo.gl/maps/abc123kotabaru",
+          nearest: "https://goo.gl/maps/abc123kotabaru",
+        },
+        {
+          name: "COFFEE HOUSE GEJAYAN",
+          img: "assets/image/coffee-house-gejayan.jpg",
+          directions: "https://goo.gl/maps/abc123gejayan",
+          nearest: "https://goo.gl/maps/abc123gejayan",
+        },
+        {
+          name: "COFFEE HOUSE WIROBRAJAN",
+          img: "assets/image/coffee-house-wirobrajan.jpg",
+          directions: "https://goo.gl/maps/abc123wirobrajan",
+          nearest: "https://goo.gl/maps/abc123wirobrajan",
+        },
+        {
+          name: "COFFEE HOUSE JOMBOR",
+          img: "assets/image/coffee-house-jombor.jpg",
+          directions: "https://goo.gl/maps/abc123jombor",
+          nearest: "https://goo.gl/maps/abc123jombor",
+        },
+        {
+          name: "COFFEE HOUSE SOROGENEN",
+          img: "assets/image/coffee-house-sorogenen.jpg",
+          directions: "https://goo.gl/maps/abc123sorogenen",
+          nearest: "https://goo.gl/maps/abc123sorogenen",
+        },
+      ];
+
+      let currentIndex = 0;
+
+      function updateLocation() {
+        const loc = locations[currentIndex];
+        document.getElementById("location-name").textContent = loc.name;
+        document.getElementById("location-img").src = loc.img;
+        document.getElementById("directions-link").href = loc.directions;
+        document.getElementById("nearest-coffee-link").href = loc.nearest;
+      }
+
+      document.getElementById("prev-location").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + locations.length) % locations.length;
+        updateLocation();
+      });
+
+      document.getElementById("next-location").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % locations.length;
+        updateLocation();
+      });
+
+      updateLocation();
+    </script>
+
+    <!-- JavaScript untuk ubah style saat scroll -->
+    <script>
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 20) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

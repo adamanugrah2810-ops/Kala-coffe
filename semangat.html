@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kalkulator Semangat</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #0052d4, #4364f7, #6fb1fc);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .calculator {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 320px;
+      padding: 25px;
+    }
+
+    .display {
+      background-color: #e0e0e0;
+      height: 70px;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      text-align: right;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .message-animate {
+      position: absolute;
+      left: 100%;
+      animation: slideText 10s linear infinite;
+      white-space: nowrap;
+      color: #0052d4;
+      font-weight: bold;
+    }
+
+    @keyframes slideText {
+      0% { left: 100%; }
+      100% { left: -100%; }
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #0052d4;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #003a9d;
+    }
+
+    .clear-btn {
+      grid-column: span 4;
+      background: #999;
+    }
+
+    .clear-btn:hover {
+      background: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display" id="display"></div>
+
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('/')">÷</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('*')">×</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('-')">−</button>
+
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="press('+')">+</button>
+
+      <button class="clear-btn" onclick="clearDisplay()">BERSIHKAN</button>
+    </div>
+  </div>
+
+  <script>
+    let expression = "";
+
+    function press(value) {
+      const display = document.getElementById("display");
+      expression += value;
+      display.textContent = expression;
+    }
+
+    function calculate() {
+      const display = document.getElementById("display");
+      display.innerHTML = `<div class="message-animate"> Semangat kerjanya Almaisyalitaputri! </div>`;
+      expression = "";
+    }
+
+    function clearDisplay() {
+      document.getElementById("display").textContent = "";
+      expression = "";
+    }
+  </script>
+
+</body>
+</html>

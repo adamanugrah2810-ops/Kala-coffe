@@ -1,0 +1,246 @@
+body {
+       font-family: 'DM Mono', monospace;
+  margin: 0;
+  padding: 0;
+  background: #fdfcfb;
+  color: #333;
+}
+
+nav a {
+  color: white;
+  margin: 0 1em;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 2em;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  gap: 1em;
+}
+
+form input, form textarea {
+  padding: 0.8em;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 0.8em;
+  background: #6b4f4f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* Hero dengan background */
+.hero {
+  height: 90vh;
+  background: url('../image/bg-kopi.jpg') no-repeat center center;
+  background-size: cover;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 3em;
+  text-align: center;
+  margin-top: 20vh;
+}
+.hero p {
+  color: white;
+  text-align: center;
+  font-size: 1.2em;
+}
+.hero a {
+  display: inline-block;
+  margin-top: 2em;
+  padding: 0.8em 1.5em;
+  background: #6b4f4f;
+  color: white;
+  text-decoration: none;
+}
+.hero a:hover {
+  background: #8b6a6a;
+}
+/* Tambahan warna khusus */
+.text-brown {
+  color: #4e342e;
+}
+
+.feature-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+.feature-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.feature-card h3 {
+  margin-top: 1em;
+  color: #6b4f4f;
+}
+.feature-card p {
+  color: #555;
+}
+.feature-card a {
+  display: inline-block;
+  margin-top: 1em;
+  padding: 0.5em 1em;
+  background: #6b4f4f;
+  color: white;
+  text-decoration: none;
+}
+.feature-card a:hover {
+  background: #8b6a6a;
+}
+
+.footer {
+  background: #6b4f4f;
+  color: white;
+  text-align: center;
+  padding: 2em 0;
+}
+.footer p {
+  margin: 0;
+}
+.footer a {
+  color: white;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+/* Background gradient kopi */
+.bg-gradient-brown {
+  background: linear-gradient(135deg, #4b2e2e, #7a5230);
+  color: white;
+}
+
+/* Ikon dalam lingkaran */
+.icon-circle {
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: background 0.3s ease;
+}
+
+.icon-circle i {
+  color: #ffc107;
+}
+
+/* Kartu glowing efek */
+.feature-card-glow {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card-glow:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+/* Simple fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeUp 1s ease forwards;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  padding: 1em 0;
+}
+nav a {
+  margin: 0 1.5em;
+  font-weight: bold;
+}
+nav a.active {
+  border-bottom: 2px solid #ffc107;
+}
+nav a:hover {
+  color: #ffc107;
+}
+/* Responsive styles */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5em;
+  }
+  .hero p {
+    font-size: 1em;
+  }
+  form {
+    width: 90%;
+    margin: auto;
+  }
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav a {
+    margin: 0.5em 0;
+  }
+}
+/* Dark mode styles */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121212;
+    color: #e0e0e0;
+  }
+  header {
+    background: #1f1f1f;
+  }
+  nav a {
+    color: #e0e0e0;
+  }
+  main {
+    background: #1f1f1f;
+  }
+  form input, form textarea {
+    background: #2c2c2c;
+    color: #e0e0e0;
+    border: 1px solid #444;
+  }
+  form button {
+    background: #3a3a3a;
+  }
+  .hero::before {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
